@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.venv-test/
+.env
+.env.local
+.env.*.local
+samples/libro-largo-*.pdf
+*.log

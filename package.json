@@ -1,0 +1,42 @@
+{
+  "name": "marginalia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lector de PDF para lectura activa: subrayado con el teclado, pantalla completa y anotaciones nativas guardadas dentro del PDF.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucasbiagettia/marginalia.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:pdf": "node scripts/inspect-pdf.mjs",
+    "test:setup": "node scripts/setup-test-env.mjs",
+    "test:all": "npm run typecheck && npm run test && npm run test:e2e",
+    "gen:sample": "node scripts/generate-sample-pdf.mjs",
+    "gen:large": "node scripts/generate-sample-pdf.mjs --pages 1000",
+    "install:desktop": "bash scripts/install-desktop-launcher.sh"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "pdf-lib": "1.17.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}
